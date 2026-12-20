@@ -1,4 +1,6 @@
 // Minimal progressive-enhancement helper (zero dependencies, zero runtime overhead)
+const copyTimers = new WeakMap();
+
 document.addEventListener('click', (event) => {
   const btn = event.target instanceof Element ? event.target.closest('[data-copy], [data-copy-user]') : null;
   if (!btn) return;
@@ -13,14 +15,27 @@ document.addEventListener('click', (event) => {
   }
   if (!text) return;
 
-  const original = btn.textContent || 'Copy';
+  const labelEl = btn.querySelector('.btn-copy__label') || btn;
+  if (!btn.dataset.originalLabel) {
+    btn.dataset.originalLabel = labelEl.textContent || 'Copy';
+  }
+  const original = btn.dataset.originalLabel;
+
   const markCopied = () => {
-    btn.textContent = 'Copied';
+    const prevTimer = copyTimers.get(btn);
+    if (prevTimer) {
+      window.clearTimeout(prevTimer);
+    }
+
+    labelEl.textContent = 'Copied';
     btn.classList.add('is-copied');
-    window.setTimeout(() => {
-      btn.textContent = original;
+
+    const timer = window.setTimeout(() => {
+      labelEl.textContent = original;
       btn.classList.remove('is-copied');
+      copyTimers.delete(btn);
     }, 1800);
+    copyTimers.set(btn, timer);
   };
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
