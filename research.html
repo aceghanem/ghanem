@@ -77,55 +77,8 @@
         </a>
       </nav>
 
-      <!-- Two-Column Academic Content -->
-      <div class="site-body">
-        <aside class="sidebar">
-          <figure class="sidebar-figure" style="margin: 0">
-            <div class="sidebar-figure__canvas" aria-hidden="true">
-              <svg viewBox="0 0 216 146" width="216" height="146" fill="none">
-                <!-- Subtle spectrum grid -->
-                <line x1="16" y1="24" x2="202" y2="24" stroke="#e2e8f0" stroke-width="1" />
-                <line x1="16" y1="56" x2="202" y2="56" stroke="#e2e8f0" stroke-width="1" />
-                <line x1="16" y1="88" x2="202" y2="88" stroke="#e2e8f0" stroke-width="1" />
-                <line x1="16" y1="120" x2="202" y2="120" stroke="#94a3b8" stroke-width="1.2" />
-                <line x1="16" y1="14" x2="16" y2="120" stroke="#94a3b8" stroke-width="1.2" />
-                <!-- Fundamental ADC tone & noise floor -->
-                <path
-                  d="M18 112 L28 109 L36 113 L45 107 L52 112 L58 22 L64 111 L74 109 L84 112 L95 108 L106 111 L114 91 L120 112 L134 110 L148 112 L162 108 L174 100 L180 112 L196 110"
-                  stroke="#d73f09"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-                <!-- Label markers -->
-                <circle cx="58" cy="22" r="3" fill="#d73f09" />
-                <text x="66" y="25" fill="#141920" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">
-                  f_in (Fund.)
-                </text>
-                <text x="118" y="88" fill="#5b6574" font-family="JetBrains Mono, monospace" font-size="7.5">
-                  HD3
-                </text>
-                <text x="150" y="135" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="7.5">
-                  Frequency (f / f_s)
-                </text>
-              </svg>
-            </div>
-            <figcaption class="sidebar-figure__caption">
-              <strong>Mixed-Signal &amp; ADC Lab</strong>
-              High-Precision, High-Speed Data Converters &amp; Low-Noise Clocking
-            </figcaption>
-          </figure>
-
-          <div class="sidebar-card">
-            <h2 class="sidebar-card__title">On This Page</h2>
-            <ul class="sidebar-links">
-              <li><a href="#experience"><span>Research Experience</span><span>&darr;</span></a></li>
-              <li><a href="#projects"><span>Research Projects</span><span>&darr;</span></a></li>
-              <li><a href="#interests"><span>Research Interests</span><span>&darr;</span></a></li>
-              <li><a href="#tools"><span>Technical Skills</span><span>&darr;</span></a></li>
-            </ul>
-          </div>
-        </aside>
-
+      <!-- Full-Width Academic Content -->
+      <div class="site-body site-body--full">
         <main class="main-col">
           <h1 class="page-title">Research</h1>
           <p class="page-lead">
@@ -149,12 +102,6 @@
                 <p class="project-card__sub">
                   <strong>Pearl Semiconductor</strong> &middot; Cairo, Egypt &middot; Advisor: Prof. Mohamed El-Nozahi
                 </p>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">22nm FDSOI</span>
-                  <span class="metric-pill">TSMC 40nm</span>
-                  <span class="metric-pill">PCIe 6 Clocking</span>
-                  <span class="metric-pill">Post-Layout &amp; PEX</span>
-                </div>
                 <ul class="clean-list">
                   <li>Working on an X-band low-noise VCO in 22FDX, including post-layout simulation and parasitic extraction.</li>
                   <li>Designed the system of an Ultra-Low-Noise Nested Dual-PLL Jitter Attenuator for PCIe 6 in 22FDX.</li>
@@ -164,139 +111,70 @@
             </div>
           </section>
 
-          <!-- Research Projects -->
+          <!-- Research Projects (One-liners) -->
           <section id="projects" class="content-section" aria-labelledby="projects-heading">
             <h2 id="projects-heading" class="section-heading">Research Projects</h2>
             <div class="project-list">
-              <article class="project-card">
+              <article class="project-card project-card--compact">
                 <div class="project-card__header">
                   <h3 class="project-card__title">
                     205.6 dBc/Hz FoM<sub>T</sub>, 9&ndash;11 GHz Constant-K<sub>VCO</sub> LC-VCO
                   </h3>
                   <span class="project-card__date">Oct. 2026 &ndash; Present</span>
                 </div>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">22FDX</span>
-                  <span class="metric-pill">205.6 dBc/Hz FoM_T</span>
-                  <span class="metric-pill">8.54&ndash;11.16 GHz (26.6% TR)</span>
-                  <span class="metric-pill">11.7 mW</span>
-                  <span class="metric-pill">EMX &middot; SpectreRF</span>
-                </div>
-                <ul class="clean-list">
-                  <li>
-                    Designed a 1.50 V, 6-bit X-band LC-VCO in 22nm FDSOI (0.5 pF load) covering 8.54&ndash;11.16 GHz
-                    (26.6% TR; 8.76&ndash;11.06 GHz across 7-corner PVT) with &minus;126.9 to &minus;128.8 dBc/Hz
-                    phase noise @ 1 MHz, 11.7 mW nominal power, and 197.1 dBc/Hz FoM (205.6 dBc/Hz FoM<sub>T</sub>).
-                  </li>
-                  <li>
-                    Architected a differential 2-tap complementary N+P accumulation varactor driven by a wideband
-                    complementary source follower, achieving a 145.1 MHz tuning pole (&minus;0.41&deg; lag @ 1 MHz)
-                    and &minus;170.4 MHz/V supply pushing (41% reduction via common-mode cancellation).
-                  </li>
-                  <li>
-                    Flattened K<sub>VCO</sub> to 1.21&ndash;1.22&times; intra-band (&plusmn;9.5%) and 1.14&times;
-                    band-to-band (4.52&times; TT, &ge; 3.74&times; SS overlap) via 3-bit MSB (B<sub>3</sub>&ndash;B<sub>5</sub>)
-                    f<sub>0</sub><sup>3</sup> co-scaling.
-                  </li>
-                  <li>
-                    Combined a flip-well FBB complementary cross-coupled core and 2-bit MSB-tracking 2f<sub>0</sub>
-                    tail traps with a 64-band differential dynamic-FBB switched-MOM bank for symmetric switching and
-                    low close-in 1/f<sup>3</sup> phase noise.
-                  </li>
-                  <li>
-                    Engineered a top-metal QB octagonal inductor with a slotted M1 PGS and guard-ring keep-out
-                    achieving L<sub>10</sub> = 124.8 pH, Q<sub>10</sub> = 35.4, R<sub>p</sub> = 277.7 &Omega;,
-                    and SRF &gt; 100 GHz in EMX.
-                  </li>
-                </ul>
+                <p class="project-card__oneliner">
+                  6-bit X-band LC-VCO in 22nm FDSOI covering 8.54&ndash;11.16 GHz with flattened K<sub>VCO</sub> and an EMX-engineered high-Q inductor (197.1 dBc/Hz FoM, 11.7 mW).
+                </p>
               </article>
 
-              <article class="project-card">
+              <article class="project-card project-card--compact">
                 <div class="project-card__header">
                   <h3 class="project-card__title">Nested Dual-PLL Jitter Attenuator for Data Centers</h3>
                   <span class="project-card__date">Aug. 2026 &ndash; Present</span>
                 </div>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">&le; 100 fs Jitter Target</span>
-                  <span class="metric-pill">50&times; Speedup vs. QuestaSim</span>
-                  <span class="metric-pill">Python &middot; C++ &middot; SystemVerilog</span>
-                </div>
-                <ul class="clean-list">
-                  <li>Designed the system architecture using linear and time-domain models in Python and SystemVerilog.</li>
-                  <li>Developed an Agentic AI time-domain simulator in Python and C++ achieving QuestaSim accuracy at 50&times; speed.</li>
-                  <li>Assigned block-level noise and bandwidth specifications from the system jitter budget (targeting &le; 100 fs).</li>
-                </ul>
+                <p class="project-card__oneliner">
+                  System architecture and fast Python/C++ time-domain simulator (50&times; QuestaSim speed) targeting &le; 100 fs integrated jitter.
+                </p>
               </article>
 
-              <article class="project-card">
+              <article class="project-card project-card--compact">
                 <div class="project-card__header">
                   <h3 class="project-card__title">10-bit Multi-Stage Digital-to-Time Converter (DTC)</h3>
                   <span class="project-card__date">Summer 2026</span>
                 </div>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">TSMC 40nm</span>
-                  <span class="metric-pill">INL &le; 5.75 LSB</span>
-                  <span class="metric-pill">PN &le; &minus;163 dBc/Hz</span>
-                  <span class="metric-pill">I &le; 3.7 mA</span>
-                  <span class="metric-pill">Cadence Virtuoso</span>
-                </div>
-                <ul class="clean-list">
-                  <li>Designed a 10-bit multi-stage DTC architecture building on Broadcom&rsquo;s ISSCC 2026 architecture.</li>
-                  <li>Solved pulse-swallowing in high-speed DTCs by distributing the switched-capacitor bank across multiple stages.</li>
-                  <li>Implemented dynamic range programmability (160&ndash;224 ps) and reverse-concavity linearization (Levantino ISSCC 2024) for open-loop post-fractional dividers.</li>
-                  <li>Achieved worst-case INL &le; 5.75 LSB, current &le; 3.7 mA, and phase noise &le; &minus;163 dBc/Hz across 0.8&ndash;1.6 GHz and PVT variations prior to K<sub>DTC</sub> digital calibration.</li>
-                </ul>
+                <p class="project-card__oneliner">
+                  Multi-stage DTC in TSMC 40nm eliminating pulse-swallowing across 0.8&ndash;1.6 GHz with &le; 5.75 LSB INL and &le; &minus;163 dBc/Hz phase noise before calibration.
+                </p>
               </article>
 
-              <article class="project-card">
+              <article class="project-card project-card--compact">
                 <div class="project-card__header">
                   <h3 class="project-card__title">8-bit Pipeline Analog-to-Digital Converter (ADC)</h3>
                   <span class="project-card__date">Spring 2026</span>
                 </div>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">0.6 &micro;m CMOS</span>
-                  <span class="metric-pill">8-bit &middot; 2 MS/s</span>
-                  <span class="metric-pill">1.5-bit/stage</span>
-                  <span class="metric-pill">ENOB = 7</span>
-                  <span class="metric-pill">Cadence Virtuoso</span>
-                </div>
-                <ul class="clean-list">
-                  <li>Designed and characterized an 8-bit, 2 MS/s, 1.5-bit/stage pipeline ADC at the transistor level, achieving an ENOB of 7.</li>
-                  <li>Implemented all key circuit blocks: Sub-ADC, Sub-DAC, MDAC, Op-Amp-less bootstrapped THA, charge-redistribution THA, two-stage Miller-compensated Op-Amp, non-overlapping clock generator, StrongARM latch comparator, shift registers, and full adders.</li>
-                </ul>
+                <p class="project-card__oneliner">
+                  Transistor-level 8-bit, 2 MS/s, 1.5-bit/stage pipeline ADC in 0.6 &micro;m CMOS achieving 7-bit ENOB.
+                </p>
               </article>
 
-              <article class="project-card">
+              <article class="project-card project-card--compact">
                 <div class="project-card__header">
                   <h3 class="project-card__title">Wideband Transimpedance Amplifier (TIA) for Optical Receivers</h3>
                   <span class="project-card__date">Fall 2025</span>
                 </div>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">45nm CMOS</span>
-                  <span class="metric-pill">152 k&Omega; Gain</span>
-                  <span class="metric-pill">300 MHz BW</span>
-                  <span class="metric-pill">71.2 nA_rms Noise</span>
-                  <span class="metric-pill">3 mW</span>
-                </div>
-                <ul class="clean-list">
-                  <li>Designed a multi-stage TIA for optical receivers in 45nm CMOS achieving 71.2 nA<sub>rms</sub> input-referred noise, 300 MHz bandwidth, 152 k&Omega; transimpedance gain, 520 mV output swing, and 3 mW power.</li>
-                  <li>Implemented a common-gate input stage, cascaded differential gain stages, and source followers with capacitive neutralization for bandwidth extension.</li>
-                </ul>
+                <p class="project-card__oneliner">
+                  Multi-stage 45nm CMOS TIA achieving 152 k&Omega; gain, 300 MHz bandwidth, and 71.2 nA<sub>rms</sub> input-referred noise at 3 mW.
+                </p>
               </article>
 
-              <article class="project-card">
+              <article class="project-card project-card--compact">
                 <div class="project-card__header">
                   <h3 class="project-card__title">16 &times; 4 Full-Custom SRAM Array with Periphery</h3>
                   <span class="project-card__date">Fall 2025</span>
                 </div>
-                <div class="metric-row">
-                  <span class="metric-pill metric-pill--accent">45nm CMOS</span>
-                  <span class="metric-pill">6T Bitcells</span>
-                  <span class="metric-pill">Cadence Virtuoso</span>
-                </div>
-                <ul class="clean-list">
-                  <li>Designed a full-custom 16 &times; 4 SRAM array in Cadence Virtuoso, including 6T bitcells, sense amplifiers, address decoders, read/write circuitry, precharge logic, and timing, power, and static noise margin stability validation.</li>
-                </ul>
+                <p class="project-card__oneliner">
+                  Full-custom 45nm CMOS 6T SRAM array with sense amplifiers, decoders, read/write periphery, and stability validation.
+                </p>
               </article>
             </div>
           </section>

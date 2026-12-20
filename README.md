@@ -7,7 +7,7 @@ Pure static, zero-backend, zero-cost personal academic website hosted directly o
 - `research.html` — Research overview, industry R&D experience, IC/ADC projects, technical skills
 - `teaching.html` — TA courses, curated analog/mixed-signal student resources, mentorship & leadership
 - `publications.html` — Theses and IEEE-style publication entries
-- `contact.html` — Direct email, phone, OSU Kelley Engineering Center address, and profile links
+- `contact.html` — Direct email, OSU Kelley Engineering Center address, and profile links
 - `styles.css` & `script.js` — Lightweight stylesheet and copy-to-clipboard helper (no build step, no frameworks)
 - `assets/` — Portrait photo (`ghanem.jpeg`), CV (`Abdullah_CV.pdf`), and OSU logo (`osu_logo.webp`)
 - `materials/` — Drop TA slides, notes, or lab PDFs here and link them from `teaching.html`

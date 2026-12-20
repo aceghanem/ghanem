@@ -1,9 +1,16 @@
 // Minimal progressive-enhancement helper (zero dependencies, zero runtime overhead)
 document.addEventListener('click', (event) => {
-  const btn = event.target instanceof Element ? event.target.closest('[data-copy]') : null;
+  const btn = event.target instanceof Element ? event.target.closest('[data-copy], [data-copy-user]') : null;
   if (!btn) return;
 
-  const text = btn.getAttribute('data-copy');
+  let text = btn.getAttribute('data-copy');
+  if (!text) {
+    const user = btn.getAttribute('data-copy-user');
+    const domain = btn.getAttribute('data-copy-domain');
+    if (user && domain) {
+      text = `${user}@${domain}`;
+    }
+  }
   if (!text) return;
 
   const original = btn.textContent || 'Copy';
