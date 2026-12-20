@@ -248,8 +248,9 @@ img {
   align-items: start;
 }
 
-.site-body--full {
+.site-body-full {
   display: block;
+  width: 100%;
   padding: 34px 38px 44px;
 }
 
@@ -952,7 +953,7 @@ img {
     padding: 22px 18px 34px;
   }
 
-  .site-body--full {
+  .site-body-full {
     padding: 22px 18px 34px;
   }
 
