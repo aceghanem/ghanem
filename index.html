@@ -19,7 +19,17 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ghanem-theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <div class="site-sheet">
@@ -56,7 +66,7 @@
               rel="noopener noreferrer"
             >
               <span>CV (PDF)</span>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg class="btn__arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
@@ -81,18 +91,36 @@
           <li><a class="site-nav__link" href="publications.html">Publications</a></li>
           <li><a class="site-nav__link" href="contact.html">Contact</a></li>
         </ul>
-        <a
-          class="site-nav__github"
-          href="https://github.com/aceghanem"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-          </svg>
-          <span>GitHub</span>
-        </a>
+        <div class="site-nav__actions">
+          <a
+            class="site-nav__github"
+            href="https://github.com/aceghanem"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <button
+            type="button"
+            class="site-nav__theme"
+            data-theme-toggle
+            aria-label="Switch to dark reading mode"
+            aria-pressed="false"
+            title="Toggle light/dark reading mode"
+          >
+            <svg class="theme-icon theme-icon--moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <svg class="theme-icon theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
       </nav>
 
       <!-- Two-Column Academic Content -->
@@ -124,25 +152,25 @@
               <li>
                 <a href="assets/Abdullah_CV.pdf" target="_blank" rel="noopener noreferrer">
                   <span>Curriculum Vitae (PDF)</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span class="sidebar-links__arrow" aria-hidden="true">&nearr;</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.linkedin.com/in/akghanem" target="_blank" rel="noopener noreferrer">
                   <span>LinkedIn</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span class="sidebar-links__arrow" aria-hidden="true">&nearr;</span>
                 </a>
               </li>
               <li>
                 <a href="https://github.com/aceghanem" target="_blank" rel="noopener noreferrer">
                   <span>GitHub</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span class="sidebar-links__arrow" aria-hidden="true">&nearr;</span>
                 </a>
               </li>
               <li>
                 <a href="teaching.html">
                   <span>TA &amp; Student Resources</span>
-                  <span aria-hidden="true">&rarr;</span>
+                  <span class="sidebar-links__arrow sidebar-links__arrow--right" aria-hidden="true">&rarr;</span>
                 </a>
               </li>
             </ul>
@@ -204,6 +232,15 @@
                   data-copy-domain="oregonstate.edu"
                   aria-label="Copy email address"
                 >
+                  <span class="btn-copy__icons" aria-hidden="true">
+                    <svg class="btn-copy__icon btn-copy__icon--copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                    </svg>
+                    <svg class="btn-copy__icon btn-copy__icon--check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
                   <span class="btn-copy__label">Copy</span>
                 </button>
               </dd>
@@ -229,8 +266,8 @@
 
           <section class="content-section" aria-labelledby="education-heading">
             <h2 id="education-heading" class="section-heading">Education</h2>
-            <div class="edu-list">
-              <article class="edu-item">
+            <div class="edu-list edu-list--timeline">
+              <article class="edu-item edu-item--current">
                 <div class="edu-item__top">
                   <span class="edu-item__degree">Ph.D. in Electrical and Computer Engineering</span>
                   <span class="edu-item__period">Oregon State University</span>
@@ -283,7 +320,10 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Download CV (PDF)
+                <span>Download CV (PDF)</span>
+                <svg class="btn__arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
               </a>
             </div>
           </section>
@@ -318,6 +358,6 @@
       </footer>
     </div>
 
-    <script src="script.js?v=3" defer></script>
+    <script src="script.js?v=5" defer></script>
   </body>
 </html>
