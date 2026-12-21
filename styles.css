@@ -2022,7 +2022,7 @@ html[data-theme="dark"] .site-footer {
   .filter-tab { flex: 0 0 auto; height: 38px; }
   .info-list { grid-template-columns: 1fr; gap: 2px 0; }
   .info-list dt { margin-top: 10px; }
-  .portrait-card { max-width: 220px; }
+  .portrait-card { max-width: 220px; width: 100%; margin-left: auto !important; margin-right: auto !important; }
   .resource-card__top { flex-wrap: wrap; gap: 6px; }
   .contact-card__value, .contact-card__value--row { overflow-wrap: anywhere; flex-wrap: wrap; }
   .main-col, .sidebar, .project-card, .resource-card, .contact-card { min-width: 0; overflow-wrap: anywhere; }
