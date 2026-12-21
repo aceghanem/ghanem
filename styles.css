@@ -2000,6 +2000,41 @@ html[data-theme="dark"] .site-footer {
   }
 }
 
+/* Mobile polish v6 */
+@media (max-width: 720px) {
+  html, body { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+  body { font-size: 15.5px; }
+  .site-nav-bar { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; padding: 8px 10px; }
+  .site-nav { flex: 1 1 auto; min-width: 0; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav__link { flex: 0 0 auto; height: 36px; padding: 0 12px; white-space: nowrap; }
+  .site-nav__actions { flex: 0 0 auto; gap: 6px; }
+  .site-nav__github { width: 36px; height: 36px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .site-nav__github svg { width: 18px; height: 18px; }
+  .site-nav__theme { width: 36px; height: 36px; }
+  .banner-logo img { width: 128px; }
+  .banner-name { font-size: 28px; line-height: 1.15; }
+  .banner-cta-row { width: 100%; }
+  .banner-cta-row .btn { flex: 1 1 140px; justify-content: center; min-height: 44px; }
+  .btn { min-height: 44px; }
+  .filter-bar { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-tab { flex: 0 0 auto; height: 38px; }
+  .info-list { grid-template-columns: 1fr; gap: 2px 0; }
+  .info-list dt { margin-top: 10px; }
+  .portrait-card { max-width: 220px; }
+  .resource-card__top { flex-wrap: wrap; gap: 6px; }
+  .contact-card__value, .contact-card__value--row { overflow-wrap: anywhere; flex-wrap: wrap; }
+  .main-col, .sidebar, .project-card, .resource-card, .contact-card { min-width: 0; overflow-wrap: anywhere; }
+  .copy-toast { max-width: calc(100vw - 32px); left: 50%; transform: translateX(-50%); }
+  .site-footer { align-items: center; text-align: center; }
+}
+@media (max-width: 400px) {
+  .site-body, .site-body-full { padding-left: 14px; padding-right: 14px; }
+  .site-nav__link { padding: 0 10px; font-size: 12.5px; }
+  .banner-name { font-size: 25px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
