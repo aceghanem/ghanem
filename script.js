@@ -293,3 +293,36 @@
     );
   }
 })();
+
+
+/* Mobile hamburger menu */
+(function () {
+  const bar = document.querySelector('.site-nav-bar');
+  const list = bar && bar.querySelector('.site-nav');
+  if (!bar || !list) return;
+  const active = list.querySelector('.is-active');
+  const label = document.createElement('span');
+  label.className = 'site-nav__current';
+  label.textContent = active ? active.textContent : 'Menu';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'site-nav__burger';
+  btn.setAttribute('aria-label', 'Open menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  list.id = list.id || 'site-menu';
+  btn.setAttribute('aria-controls', list.id);
+  bar.insertBefore(label, bar.firstChild);
+  bar.appendChild(btn);
+  bar.classList.add('has-menu');
+  const set = (open) => {
+    bar.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(!bar.classList.contains('is-open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', (e) => { if (!bar.contains(e.target)) set(false); });
+  list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  window.addEventListener('pageshow', () => set(false));
+})();
