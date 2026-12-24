@@ -1,0 +1,48 @@
+# Structured publications, preprints, and theses.
+# IEEE citation formatting and one-click Copy BibTeX snippets are auto-generated from these fields.
+#
+# Supported types: "journal" | "conference" | "preprint" | "thesis"
+# To add a new paper, append an entry under `entries:`:
+#
+#   - id: "ghanem2027jssc"
+#     type: "journal"
+#     featured: true
+#     title: "Paper Title"
+#     authors:
+#       - "A. Ghanem"
+#       - "U.-K. Moon"
+#     venue: "IEEE Journal of Solid-State Circuits (JSSC)"
+#     venueShort: "IEEE JSSC"
+#     year: 2027
+#     volume: "62"
+#     number: "4"
+#     pages: "1001–1012"
+#     month: "Apr."
+#     doi: "10.1109/JSSC.2027.0000000"
+#     pdf: "/materials/ghanem2027jssc.pdf"
+#     arxiv: ""
+#     slides: ""
+#     abstract: "Concise abstract shown inside the native expandable Abstract drawer."
+
+inPreparationNote: >-
+  Manuscripts on high-precision, high-speed ADCs and constant-Kvco X-band LC-VCOs in 22nm FDSOI
+  are currently in preparation and will appear here with IEEE citations, DOIs, and BibTeX upon publication.
+
+entries:
+  - id: "ghanem2027vco_thesis"
+    type: "thesis"
+    featured: true
+    title: "X-band Low-Noise VCO in 22FDX"
+    authors:
+      - "A. Ghanem"
+    venue: "B.S. Thesis, Department of Electronics and Communications Engineering, Ain Shams University"
+    venueShort: "B.S. Thesis · Ain Shams"
+    school: "Ain Shams University"
+    location: "Cairo, Egypt"
+    advisor: "Prof. Mohamed El-Nozahi"
+    year: 2027
+    abstract: >-
+      Design, electromagnetic passive co-optimization, and post-layout verification of a wide-tuning
+      X-band (8.54–11.16 GHz) constant-Kvco LC-VCO in 22nm FDSOI targeting high tuning figure of
+      merit (205.6 dBc/Hz FoMt), flat intra- and inter-band Kvco via MSB f0^3 co-scaling, and low
+      supply pushing through differential complementary varactor biasing.

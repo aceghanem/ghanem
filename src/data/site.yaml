@@ -1,0 +1,136 @@
+# Site-wide configuration, profile metadata, and feature toggles.
+# Edit this single file to update your profile, availability, social links, or navigation promotion.
+
+name: "Abdullah Ghanem"
+shortName: "A. Ghanem"
+alternateNames:
+  - "Abdullah K. Ghanem"
+  - "A. Ghanem"
+role: "Ph.D. Student in Electrical & Computer Engineering"
+shortRole: "Ph.D. Student · Analog & Mixed-Signal ICs"
+department: "School of Electrical Engineering & Computer Science"
+departmentShort: "OSU EECS"
+university: "Oregon State University"
+universityUrl: "https://eecs.oregonstate.edu/"
+location: "Corvallis, OR"
+officeAddress: "Kelley Engineering Center (KEC), School of EECS, Oregon State University, Corvallis, OR 97331"
+
+advisor:
+  name: "Prof. Un-Ku Moon"
+  group: "Mixed-Signal Integrated Circuits Group"
+  url: "https://web.engr.oregonstate.edu/~moon/"
+
+# Short bio rendered in the Compact Top Dossier Strip on Home and used for meta descriptions
+bio: >-
+  Ph.D. student in the School of EECS at Oregon State University working with Prof. Un-Ku Moon
+  on high-precision, high-speed analog-to-digital converters (ADCs) and energy-efficient mixed-signal
+  integrated circuits in advanced CMOS and FDSOI technologies.
+
+seoDescription: >-
+  Abdullah Ghanem — Ph.D. Student in Analog & Mixed-Signal Integrated Circuits at Oregon State
+  University (EECS, Prof. Un-Ku Moon Group). Research on high-speed ADCs, low-noise LC-VCOs,
+  dual-PLL jitter attenuators, and high-resolution DTCs.
+
+siteUrl: "https://ghanem-ic.github.io"
+cvPath: "/cv/Abdullah_Ghanem_CV.pdf"
+
+email:
+  user: "ghanema"
+  domain: "oregonstate.edu"
+
+# Toggle to promote Publications from a section inside /research to its own 5th top-level nav tab
+promotePublicationsNav: false
+
+# Optional availability status indicator (set enabled: false to hide across Home & Contact)
+availability:
+  enabled: true
+  label: "Open to Research Collaborations & R&D Internships"
+  detail: "Available for analog & mixed-signal IC research collaborations and graduate R&D internships in data converters, frequency synthesis, and wireline/optical front-ends."
+
+# Academic & engineering profiles — leave url blank ("") to omit until created
+profiles:
+  - id: "linkedin"
+    label: "LinkedIn"
+    handle: "linkedin.com/in/akghanem"
+    url: "https://www.linkedin.com/in/akghanem"
+  - id: "github"
+    label: "GitHub"
+    handle: "github.com/ghanem-ic"
+    url: "https://github.com/ghanem-ic"
+  - id: "scholar"
+    label: "Google Scholar"
+    handle: ""
+    url: ""
+  - id: "orcid"
+    label: "ORCID"
+    handle: ""
+    url: ""
+  - id: "ieee"
+    label: "IEEE Xplore"
+    handle: ""
+    url: ""
+
+researchAreas:
+  - index: "01.1"
+    tag: "DATA CONVERTERS"
+    title: "High-Speed & High-Precision ADCs"
+    summary: "Energy-efficient Nyquist and pipeline ADC architectures, residue amplification, switched-capacitor sampling front-ends, and digital calibration in scaled CMOS."
+    icon: "adc"
+  - index: "01.2"
+    tag: "CLOCKING & RF"
+    title: "Low-Noise Frequency Synthesis"
+    summary: "Constant-K_VCO X-band LC-VCOs, EM-engineered high-Q passives, nested dual-PLL jitter attenuators for PCIe/data centers, and linearized multi-stage DTCs."
+    icon: "vco"
+  - index: "01.3"
+    tag: "FRONT-ENDS & MODELING"
+    title: "Analog Interfaces & Fast Modeling"
+    summary: "Wideband optical transimpedance amplifiers, full-custom memory blocks, and fast Python/C++/SystemVerilog time-domain behavioral modeling."
+    icon: "afe"
+
+education:
+  - degree: "Ph.D. in Electrical & Computer Engineering"
+    institution: "Oregon State University"
+    location: "Corvallis, OR"
+    period: "Current"
+    detail: "School of EECS · Advisor: Prof. Un-Ku Moon · Mixed-Signal Integrated Circuits Group"
+  - degree: "Sawiris Penn Scholars Program (Visiting Graduate Coursework)"
+    institution: "University of Pennsylvania"
+    location: "Philadelphia, PA"
+    period: "Aug. 2025 – May 2026"
+    detail: "GPA 3.88/4.0 · Graduate coursework in Mixed-Signal IC Design, Analog ICs, Digital ICs & VLSI, DSP, Electromagnetics & Optics, Feedback Control"
+  - degree: "B.S. in Electronics & Communications Engineering"
+    institution: "Ain Shams University"
+    location: "Cairo, Egypt"
+    period: "Sep. 2023 – June 2027"
+    detail: "GPA 3.88/4.0 · Thesis: X-band Low-Noise VCO in 22FDX (Advisor: Prof. Mohamed El-Nozahi)"
+
+honors:
+  - title: "Sawiris Penn Scholar, NNS Foundation"
+    period: "2025–2026"
+    detail: "Sole recipient in cohort of Egypt's most selective full exchange scholarship to complete graduate IC design coursework at the University of Pennsylvania."
+
+skills:
+  eda:
+    - "Cadence Virtuoso (Schematic / ADE / Layout / SpectreRF)"
+    - "Calibre DRC / LVS"
+    - "EMX"
+  hdlAndCode:
+    - "Verilog-A"
+    - "SystemVerilog"
+    - "Python"
+    - "SKILL / OCEAN"
+    - "C / C++"
+    - "MATLAB"
+  languages:
+    - "English (TOEFL 118/120)"
+    - "Arabic (Native)"
+
+knowsAbout:
+  - "Analog Integrated Circuits"
+  - "Mixed-Signal Integrated Circuits"
+  - "Analog-to-Digital Converters (ADCs)"
+  - "Phase-Locked Loops (PLLs)"
+  - "Voltage-Controlled Oscillators (LC-VCOs)"
+  - "Digital-to-Time Converters (DTCs)"
+  - "CMOS Circuit Design"
+  - "22nm FDSOI"

@@ -1,19 +1,32 @@
-# Abdullah Ghanem — Personal Academic Website
+# Abdullah Ghanem — Academic & Mixed-Signal IC Portfolio
 
-Pure static, zero-backend, zero-cost personal academic website hosted directly on **GitHub Pages** (`https://aceghanem.github.io/ghanem/`).
+Pure static academic website built with **Astro**, self-hosted **IBM Plex Sans / IBM Plex Mono**, build-time **KaTeX** math, dual-theme **Shiki** syntax highlighting (Python, Verilog-A, SystemVerilog, SKILL/OCEAN, SPICE), responsive **Tufte sidenotes**, static **Pagefind** (`Cmd/Ctrl+K`) search, and **GitHub Actions** deployment for a root **GitHub Pages** user site (`https://ghanem-ic.github.io/`).
 
-## Structure
-- `index.html` — Home (biography, contact summary, research interests, education, CV, honors)
-- `research.html` — Research overview, industry R&D experience, IC/ADC projects, technical skills
-- `teaching.html` — TA courses, curated analog/mixed-signal student resources, mentorship & leadership
-- `publications.html` — Theses and IEEE-style publication entries
-- `contact.html` — Direct email, OSU Kelley Engineering Center address, and profile links
-- `styles.css` & `script.js` — Lightweight stylesheet and copy-to-clipboard helper (no build step, no frameworks)
-- `assets/` — Portrait photo (`ghanem.jpeg`), CV (`Abdullah_CV.pdf`), and OSU logo (`osu_logo.webp`)
-- `materials/` — Drop TA slides, notes, or lab PDFs here and link them from `teaching.html`
+## Authoring Updates
 
-## How to Update Anytime (Free via GitHub)
-1. Click any `.html` file in GitHub and click the pencil icon (**Edit**) to update text, add a paper, or add a course.
-2. To replace your CV or headshot, upload a new file with the same name into `assets/`.
-3. To post TA handouts, upload PDFs into `materials/` and add a link inside `teaching.html`.
-4. Commit to `main` — GitHub Pages automatically publishes updates in ~30 seconds with zero billing.
+All structured content lives in clean YAML files under `src/data/` and Markdown/MDX notes under `src/content/notes/`:
+
+| What to update | File |
+| :--- | :--- |
+| Profile, bio, availability toggle, links, nav promotion (`promotePublicationsNav`) | `src/data/site.yaml` |
+| News & Milestones log on Home | `src/data/news.yaml` |
+| Industry R&D experience & Parametric IC Summary Table | `src/data/designs.yaml` |
+| IEEE Publications, Preprints & Theses (auto-generates Copy BibTeX) | `src/data/publications.yaml` |
+| OSU EECS TA courses & handout links (auto-hidden when empty) | `src/data/courses.yaml` |
+| Technical Circuit Design Notes (`.mdx` / `.md` with KaTeX, `<Sidenote>`, `<Figure>`, Mermaid) | `src/content/notes/` |
+| Downloadable PDF CV | `public/cv/Abdullah_Ghanem_CV.pdf` |
+| TA lecture slides & lab PDFs | `public/materials/` |
+
+## Local Development & Static Build
+
+```bash
+npm install
+npm run dev      # Start local Astro dev server
+npm run build    # Build pure static site into dist/ + generate Pagefind search index
+npm run preview  # Preview the production static build (including Pagefind search)
+```
+
+## Deploying as a Root GitHub Pages Site
+
+1. Ensure the repository is named **`ghanem-ic.github.io`** (or set your target root GitHub Pages repository) and enable **Settings -> Pages -> Source: GitHub Actions**.
+2. Push to `main` — `.github/workflows/deploy.yml` builds the static Astro site, indexes it with Pagefind, and publishes `dist/` automatically with zero server cost.

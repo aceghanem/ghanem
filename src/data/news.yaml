@@ -1,0 +1,24 @@
+# Reverse-chronological milestones displayed on Home (01 / News & Milestones).
+# Dates use YYYY-MM for crisp monospace alignment.
+
+items:
+  - date: "2026-10"
+    tag: "DESIGN"
+    text: "Initiated 6-bit constant-Kvco X-band LC-VCO design in 22nm FDSOI achieving 205.6 dBc/Hz FoMt in post-extraction simulation."
+    href: "/research#designs"
+  - date: "2026-08"
+    tag: "MODELING"
+    text: "Architected an ultra-low-noise nested dual-PLL jitter attenuator for PCIe 6 and built a Python/C++ time-domain simulator at 50x QuestaSim speed."
+    href: "/research#designs"
+  - date: "2026-06"
+    tag: "INDUSTRY"
+    text: "Joined Pearl Semiconductor as an R&D Mixed-Signal Design Engineer (working on 22FDX LC-VCOs, PCIe 6 PLL jitter attenuators, and 40nm DTCs)."
+    href: "/research#experience"
+  - date: "2026-05"
+    tag: "ACADEMIC"
+    text: "Completed graduate integrated circuits coursework year at the University of Pennsylvania under the Sawiris Penn Scholars Program (GPA 3.88/4.0)."
+    href: "/research#education"
+  - date: "2025-08"
+    tag: "HONOR"
+    text: "Awarded the Sawiris Penn Scholarship (NNS Foundation) as the sole cohort recipient for visiting graduate study at UPenn."
+    href: "/research#education"

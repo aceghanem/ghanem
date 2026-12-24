@@ -1,0 +1,46 @@
+---
+/**
+ * Native <dialog closedby="any"> command palette for instant static Pagefind search.
+ * Follows Modern Web Guidance: no role="dialog", no aria-modal, native showModal(),
+ * overscroll-behavior containment, and Safari closedby fallback.
+ */
+---
+
+<dialog
+  id="search-dialog"
+  class="search-dialog"
+  closedby="any"
+  aria-labelledby="search-dialog-title"
+>
+  <div class="search-dialog__head">
+    <h1 id="search-dialog-title" class="sr-only">Search notes, publications, and IC designs</h1>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input
+      id="search-dialog-input"
+      class="search-dialog__input"
+      type="search"
+      placeholder="Search notes, publications, ADCs, LC-VCO, PLL..."
+      autocomplete="off"
+      spellcheck="false"
+      autofocus
+    />
+    <form method="dialog">
+      <button type="submit" class="icon-btn" aria-label="Close search">Esc</button>
+    </form>
+  </div>
+
+  <div class="search-dialog__body">
+    <p id="search-dialog-status" class="search-dialog__status" aria-live="polite">
+      Type to search across technical notes, publications, and IC designs.
+    </p>
+    <ul id="search-dialog-results" class="search-results"></ul>
+  </div>
+
+  <div class="search-dialog__foot">
+    <span>Static Pagefind Index</span>
+    <span>Enter to open &middot; Esc to close</span>
+  </div>
+</dialog>

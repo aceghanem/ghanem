@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCourses, getSiteConfig } from '../../utils/data';
+import { formatIsoDate, getReadingTime } from '../../utils/readingTime';
+
+const site = getSiteConfig();
+const courses = getCourses();
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const allTags = Array.from(
+  new Set(notes.flatMap((n) => n.data.tags))
+).sort((a, b) => a.localeCompare(b));
+---
+
+<BaseLayout
+  title={`Notes & Teaching — ${site.name} | ${site.university}`}
+  description={`Technical circuit design notes on ADCs, LC-VCOs, PLL jitter modeling, Verilog-A, Cadence workflows, and Oregon State University EECS teaching materials by ${site.name}.`}
+>
+  <header class="page-header">
+    <p class="page-eyebrow">Technical Writing &amp; Coursework</p>
+    <h1 class="page-title">Notes &amp; Teaching</h1>
+    <p class="page-lead">
+      Working notes on analog and mixed-signal IC intuition, analytical derivations, behavioral
+      modeling, and EDA automation—alongside Oregon State University EECS teaching materials as
+      courses are offered.
+    </p>
+  </header>
+
+  <!-- 01 / Circuit Design Notes -->
+  <section class="band band--first" aria-labelledby="notes-heading" data-filter-scope="notes-index">
+    <div class="band-head">
+      <h2 id="notes-heading" class="band-title">
+        <span class="band-title__idx">01 /</span>
+        <span>Circuit Design Notes</span>
+      </h2>
+      <a class="band-more" href="/rss.xml">RSS Feed &nearr;</a>
+    </div>
+
+    {
+      allTags.length > 0 && (
+        <div class="filter-bar" role="group" aria-label="Filter technical notes by topic">
+          <button
+            type="button"
+            class="filter-pill is-active"
+            data-filter-btn="all"
+            aria-pressed="true"
+          >
+            All ({notes.length})
+          </button>
+          {allTags.map((tag) => {
+            const count = notes.filter((n) => n.data.tags.includes(tag)).length;
+            return (
+              <button
+                type="button"
+                class="filter-pill"
+                data-filter-btn={tag.toLowerCase()}
+                aria-pressed="false"
+              >
+                {tag} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )
+    }
+
+    <ul class="note-list">
+      {
+        notes.map((note) => {
+          const rt = getReadingTime(note.body);
+          const tagFilterTokens = note.data.tags.map((t) => t.toLowerCase()).join(',');
+          return (
+            <li class="note-row" data-filter-item={tagFilterTokens}>
+              <time class="note-row__date" datetime={formatIsoDate(note.data.date)}>
+                {formatIsoDate(note.data.date)}
+              </time>
+              <div>
+                <a class="note-row__title" href={`/notes/${note.id}/`}>
+                  {note.data.title}
+                </a>
+                <p class="note-row__summary">{note.data.summary}</p>
+              </div>
+              <div class="note-row__meta">
+                <span>{rt.label}</span>
+                {note.data.tags.map((tag) => (
+                  <span class="tag-chip">{tag}</span>
+                ))}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <!-- 02 / Structured TA Courses Table (rendered automatically once courses exist in courses.yaml) -->
+  {
+    courses.length > 0 && (
+      <section id="teaching" class="band" aria-labelledby="teaching-heading" data-pagefind-body>
+        <div class="band-head">
+          <h2 id="teaching-heading" class="band-title">
+            <span class="band-title__idx">02 /</span>
+            <span>Teaching &mdash; {site.university} EECS</span>
+          </h2>
+        </div>
+
+        <div
+          class="table-wrapper"
+          tabindex="0"
+          role="region"
+          aria-labelledby="teaching-heading"
+        >
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">Course</th>
+                <th scope="col">Role</th>
+                <th scope="col">Office Hours</th>
+                <th scope="col">Materials</th>
+              </tr>
+            </thead>
+            <tbody>
+              {courses.map((course) => (
+                <tr>
+                  <th scope="row" class="mono">
+                    {course.term}
+                  </th>
+                  <td data-label="Course">
+                    <strong>{course.code}</strong>: {course.title}
+                  </td>
+                  <td data-label="Role">{course.role}</td>
+                  <td data-label="Office Hours" class="mono">
+                    {course.officeHours || '—'}
+                  </td>
+                  <td data-label="Materials">
+                    {course.materials && course.materials.length > 0 ? (
+                      <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                        {course.materials.map((mat) => (
+                          <a
+                            class="chip-action"
+                            href={mat.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {mat.label}
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

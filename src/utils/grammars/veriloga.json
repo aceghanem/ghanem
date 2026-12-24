@@ -1,0 +1,45 @@
+{
+  "name": "veriloga",
+  "scopeName": "source.veriloga",
+  "displayName": "Verilog-A",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.veriloga",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.veriloga",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "keyword.other.preprocessor.veriloga",
+      "match": "`(include|define|ifdef|ifndef|else|endif|undef|timescale)\\b"
+    },
+    {
+      "name": "keyword.control.veriloga",
+      "match": "\\b(module|endmodule|analog|begin|end|if|else|for|while|case|endcase|generate|discipline|enddiscipline|nature|endnature|branch|ground|inout|input|output|electrical|magnetic|thermal|parameter|localparam|real|integer|string|from|exclude|inf|genvar)\\b"
+    },
+    {
+      "name": "support.function.analog.veriloga",
+      "match": "\\b(V|I|ddt|idt|idtmod|absdelay|transition|slew|laplace_nd|laplace_zp|white_noise|flicker_noise|noise_table|cross|timer|initial_step|final_step|analysis|limexp|ln|log|exp|sqrt|sin|cos|tan|atan2|pow|min|max|abs)\\b"
+    },
+    {
+      "name": "support.function.system.veriloga",
+      "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*"
+    },
+    {
+      "name": "keyword.operator.contribute.veriloga",
+      "match": "(<\\+|<=|>=|==|!=|&&|\\|\\|)"
+    },
+    {
+      "name": "constant.numeric.veriloga",
+      "match": "(?i)\\b(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?(?:T|G|M|K|k|m|u|n|p|f|a)?\\b"
+    },
+    {
+      "name": "string.quoted.double.veriloga",
+      "begin": "\"",
+      "end": "\""
+    }
+  ]
+}

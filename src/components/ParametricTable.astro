@@ -1,0 +1,105 @@
+---
+import type { DesignEntry } from '../utils/data';
+
+interface Props {
+  designs: DesignEntry[];
+  showFilters?: boolean;
+  regionLabel?: string;
+  tableId?: string;
+}
+
+const {
+  designs,
+  showFilters = false,
+  regionLabel = 'Parametric IC designs summary table',
+  tableId = 'parametric-designs',
+} = Astro.props;
+
+const areaCounts = {
+  all: designs.length,
+  converters: designs.filter((d) => d.area === 'converters').length,
+  clocking: designs.filter((d) => d.area === 'clocking').length,
+  analog: designs.filter((d) => d.area === 'analog').length,
+};
+---
+
+<div data-filter-scope={tableId}>
+  {
+    showFilters && designs.length > 1 && (
+      <div class="filter-bar" role="group" aria-label="Filter IC designs by domain">
+        <button type="button" class="filter-pill is-active" data-filter-btn="all" aria-pressed="true">
+          All ({areaCounts.all})
+        </button>
+        {areaCounts.clocking > 0 && (
+          <button type="button" class="filter-pill" data-filter-btn="clocking" aria-pressed="false">
+            Clocking &amp; RF ({areaCounts.clocking})
+          </button>
+        )}
+        {areaCounts.converters > 0 && (
+          <button type="button" class="filter-pill" data-filter-btn="converters" aria-pressed="false">
+            Data Converters ({areaCounts.converters})
+          </button>
+        )}
+        {areaCounts.analog > 0 && (
+          <button type="button" class="filter-pill" data-filter-btn="analog" aria-pressed="false">
+            Analog &amp; Memory ({areaCounts.analog})
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  <div class="param-table" role="region" aria-label={regionLabel}>
+    <div class="param-table__head" aria-hidden="true">
+      <span>Design / Block</span>
+      <span>Process</span>
+      <span>Key Metric</span>
+      <span>Power</span>
+      <span style="text-align: end">Period</span>
+    </div>
+
+    {
+      designs.map((design) => (
+        <details class="param-row" data-filter-item={design.area}>
+          <summary class="param-row__summary">
+            <span class="param-cell param-cell--title">
+              <span class="param-cell__code">{design.code}</span>
+              <span class="param-cell__name">{design.title}</span>
+            </span>
+            <span class="param-cell param-cell--mono" data-label="Process">
+              {design.process}
+            </span>
+            <span class="param-cell param-cell--mono param-cell--metric" data-label="Metric">
+              {design.keyMetric}
+            </span>
+            <span class="param-cell param-cell--mono" data-label="Power">
+              {design.power}
+            </span>
+            <span class="param-cell param-cell--mono param-cell--period" data-label="Period">
+              {design.period}
+            </span>
+          </summary>
+
+          <div class="param-row__drawer">
+            {design.specs && design.specs.length > 0 && (
+              <div class="spec-strip">
+                {design.specs.map((spec) => (
+                  <div class="spec-kv">
+                    <span class="spec-kv__k">{spec.label}</span>
+                    <span class="spec-kv__v">{spec.value}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <ul class="arch-bullets">
+              {design.notes.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</div>

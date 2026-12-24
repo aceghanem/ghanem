@@ -1,0 +1,159 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DossierStrip from '../components/DossierStrip.astro';
+import ParametricTable from '../components/ParametricTable.astro';
+import PublicationList from '../components/PublicationList.astro';
+import {
+  getNews,
+  getPublicationsData,
+  getResearchData,
+  getSiteConfig,
+} from '../utils/data';
+import { formatIsoDate, getReadingTime } from '../utils/readingTime';
+
+const site = getSiteConfig();
+const news = getNews();
+const { designs } = getResearchData();
+const featuredDesigns = designs.filter((d) => d.featured);
+const { entries: pubEntries, inPreparationNote } = getPublicationsData();
+const featuredPubs = pubEntries.filter((p) => p.featured !== false);
+
+const allNotes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const recentNotes = allNotes.slice(0, 4);
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${site.name} — ${site.university} ${site.departmentShort}`,
+  url: site.siteUrl,
+  description: site.seoDescription,
+};
+---
+
+<BaseLayout
+  title={`${site.name} — Ph.D. Student, Analog & Mixed-Signal ICs | ${site.university}`}
+  description={site.seoDescription}
+  jsonLd={websiteJsonLd}
+>
+  <!-- Compact Top Dossier Strip (Portrait + Bio + OSU Affiliation + CV & Links) -->
+  <DossierStrip site={site} />
+
+  <!-- 01 / News & Milestones -->
+  {
+    news.length > 0 && (
+      <section class="band band--first" aria-labelledby="news-heading">
+        <div class="band-head">
+          <h2 id="news-heading" class="band-title">
+            <span class="band-title__idx">01 /</span>
+            <span>News &amp; Milestones</span>
+          </h2>
+        </div>
+
+        <ul class="news-list">
+          {news.slice(0, 5).map((item) => (
+            <li class="news-row">
+              <span class="news-row__date">{item.date}</span>
+              <span class="news-row__tag">{item.tag}</span>
+              <span class="news-row__text">
+                {item.href ? <a href={item.href}>{item.text}</a> : item.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- 02 / Selected Publications & Theses -->
+  {
+    (featuredPubs.length > 0 || inPreparationNote) && (
+      <section class="band" aria-labelledby="selected-pubs-heading">
+        <div class="band-head">
+          <h2 id="selected-pubs-heading" class="band-title">
+            <span class="band-title__idx">02 /</span>
+            <span>Selected Publications &amp; Theses</span>
+          </h2>
+          <a class="band-more" href="/research/#publications">
+            Full section &rarr;
+          </a>
+        </div>
+
+        <PublicationList
+          entries={featuredPubs}
+          inPreparationNote={inPreparationNote}
+          showFilters={false}
+          scopeId="home-pubs"
+        />
+      </section>
+    )
+  }
+
+  <!-- 03 / Selected IC Designs (Parametric Summary Table) -->
+  {
+    featuredDesigns.length > 0 && (
+      <section class="band" aria-labelledby="selected-designs-heading">
+        <div class="band-head">
+          <h2 id="selected-designs-heading" class="band-title">
+            <span class="band-title__idx">03 /</span>
+            <span>Selected Silicon &amp; IC Designs</span>
+          </h2>
+          <a class="band-more" href="/research/#designs">
+            All {designs.length} designs &rarr;
+          </a>
+        </div>
+
+        <ParametricTable
+          designs={featuredDesigns}
+          showFilters={false}
+          regionLabel="Featured parametric IC designs"
+          tableId="home-designs"
+        />
+      </section>
+    )
+  }
+
+  <!-- 04 / Latest Circuit Design Notes -->
+  {
+    recentNotes.length > 0 && (
+      <section class="band" aria-labelledby="latest-notes-heading">
+        <div class="band-head">
+          <h2 id="latest-notes-heading" class="band-title">
+            <span class="band-title__idx">04 /</span>
+            <span>Latest Circuit Design Notes</span>
+          </h2>
+          <a class="band-more" href="/notes/">
+            All notes &amp; RSS &rarr;
+          </a>
+        </div>
+
+        <ul class="note-list">
+          {recentNotes.map((note) => {
+            const rt = getReadingTime(note.body);
+            return (
+              <li class="note-row">
+                <time class="note-row__date" datetime={formatIsoDate(note.data.date)}>
+                  {formatIsoDate(note.data.date)}
+                </time>
+                <div>
+                  <a class="note-row__title" href={`/notes/${note.id}/`}>
+                    {note.data.title}
+                  </a>
+                  <p class="note-row__summary">{note.data.summary}</p>
+                </div>
+                <div class="note-row__meta">
+                  <span>{rt.label}</span>
+                  {note.data.tags.slice(0, 2).map((tag) => (
+                    <span class="tag-chip">{tag}</span>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

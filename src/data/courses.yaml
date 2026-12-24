@@ -1,0 +1,17 @@
+# Structured OSU EECS Teaching Assistant courses & downloadable student handouts.
+# When `courses` is empty ([]), the Teaching table is automatically omitted (zero empty placeholders).
+# Uncomment and copy the template below whenever you TA a course:
+#
+# courses:
+#   - term: "Fall 2026"
+#     code: "ECE 421 / 521"
+#     title: "Analog Integrated Circuit Design"
+#     role: "Graduate Teaching Assistant"
+#     officeHours: "Tue & Thu 2:00–4:00 PM (KEC)"
+#     materials:
+#       - label: "Recitation Notes (PDF)"
+#         href: "/materials/ece421-notes.pdf"
+#       - label: "Cadence Lab Guide (PDF)"
+#         href: "/materials/ece421-lab1.pdf"
+
+courses: []

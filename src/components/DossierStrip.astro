@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import portraitImg from '../assets/ghanem.jpeg';
+import { getActiveProfiles, type SiteConfig } from '../utils/data';
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+const activeProfiles = getActiveProfiles(site);
+---
+
+<section class="dossier" aria-label="Researcher Profile">
+  <figure class="dossier__photo-frame">
+    <Image
+      src={portraitImg}
+      alt={`Portrait of ${site.name}`}
+      width={248}
+      height={248}
+      format="webp"
+      quality={86}
+      loading="eager"
+      fetchpriority="high"
+      class="dossier__photo"
+    />
+    <figcaption class="dossier__caption">OSU &middot; EECS</figcaption>
+  </figure>
+
+  <div class="dossier__body">
+    <div class="dossier__top">
+      <div>
+        <h1 class="dossier__name">{site.name}</h1>
+        <p class="dossier__affil">
+          <strong>{site.shortRole}</strong> &middot; {site.university}, {site.department} &middot;{' '}
+          <a href={site.advisor.url} target="_blank" rel="noopener noreferrer">
+            {site.advisor.name} Group
+          </a>
+        </p>
+      </div>
+
+      {
+        site.availability.enabled && (
+          <div class="status-bar" title={site.availability.detail}>
+            <span class="status-bar__mark" aria-hidden="true" />
+            <span>{site.availability.label}</span>
+          </div>
+        )
+      }
+    </div>
+
+    <p class="dossier__bio">{site.bio}</p>
+
+    <div class="dossier__actions">
+      <a
+        class="btn btn--primary"
+        href={site.cvPath}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>CV (PDF)</span>
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="btn"
+        data-copy-user={site.email.user}
+        data-copy-domain={site.email.domain}
+        data-copy-toast="OSU email copied to clipboard"
+        aria-label="Copy OSU email address"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span data-copy-label>{site.email.user} [at] oregonstate.edu</span>
+      </button>
+
+      <div class="dossier__links">
+        {
+          activeProfiles.map((profile, idx) => (
+            <>
+              {idx > 0 && <span class="dossier__sep" aria-hidden="true">/</span>}
+              <a href={profile.url} target="_blank" rel="noopener noreferrer">
+                {profile.label}
+              </a>
+            </>
+          ))
+        }
+        <span class="dossier__sep" aria-hidden="true">/</span>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>

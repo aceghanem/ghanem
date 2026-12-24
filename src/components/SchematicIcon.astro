@@ -1,0 +1,38 @@
+---
+interface Props {
+  kind: 'adc' | 'vco' | 'afe';
+}
+
+const { kind } = Astro.props;
+---
+
+{
+  kind === 'adc' && (
+    <svg class="pillar-cell__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 22h20" />
+      <path d="M4 22V6" />
+      <path d="M5.5 20.5h4.5v-4.5h4.5v-4.5h4.5V7h4.5" stroke="var(--accent)" />
+    </svg>
+  )
+}
+
+{
+  kind === 'vco' && (
+    <svg class="pillar-cell__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 7h18M5 21h18" />
+      <path d="M9 7v2.5c2 0 2 3 0 3 2 0 2 3 0 3 2 0 2 3 0 3V21" />
+      <path d="M19 7v5.2M15.8 12.2h6.4M15.8 15.8h6.4M19 15.8V21" />
+      <path d="M15 17.5l7.5-7" stroke="var(--accent)" />
+    </svg>
+  )
+}
+
+{
+  kind === 'afe' && (
+    <svg class="pillar-cell__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3.5 11h4.5M3.5 17h4.5M20.5 14h4" />
+      <polygon points="8,7 20.5,14 8,21" />
+      <path d="M10.2 11h2.4M11.4 9.8v2.4M10.2 17h2.4" stroke="var(--accent)" />
+    </svg>
+  )
+}

@@ -1,0 +1,27 @@
+---
+import type { SiteConfig } from '../utils/data';
+
+interface Props {
+  site: SiteConfig;
+  wideNote?: boolean;
+}
+
+const { site, wideNote = false } = Astro.props;
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class:list={['footer-inner', wideNote && 'footer-inner--note']}>
+    <span>
+      &copy; {year} {site.name} &middot; {site.university} ({site.departmentShort})
+    </span>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/notes/">Notes &amp; Teaching</a>
+      <a href="/contact/">Contact</a>
+      <a href="/rss.xml">RSS</a>
+      <a href={site.cvPath} target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,205 @@
+---
+import '../styles/tufte.css';
+import 'katex/dist/katex.min.css';
+import BaseLayout from './BaseLayout.astro';
+import { getSiteConfig } from '../utils/data';
+import { generateNoteBibtex } from '../utils/bibtex';
+import { formatDisplayDate, formatIsoDate } from '../utils/readingTime';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface AdjacentNote {
+  slug: string;
+  title: string;
+}
+
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  date: Date;
+  updated?: Date;
+  tags: string[];
+  readingTimeLabel: string;
+  headings: Heading[];
+  hasMermaid?: boolean;
+  citeKey?: string;
+  prevNote?: AdjacentNote | null;
+  nextNote?: AdjacentNote | null;
+}
+
+const site = getSiteConfig();
+
+const {
+  slug,
+  title,
+  summary,
+  date,
+  updated,
+  tags,
+  readingTimeLabel,
+  headings,
+  citeKey,
+  prevNote,
+  nextNote,
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const isoDate = formatIsoDate(date);
+const noteUrl = new URL(`/notes/${slug}/`, site.siteUrl).toString();
+const bibtex = generateNoteBibtex({ slug, title, date, citeKey, site });
+
+const techArticleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description: summary,
+  datePublished: isoDate,
+  dateModified: updated ? formatIsoDate(updated) : isoDate,
+  url: noteUrl,
+  keywords: tags.join(', '),
+  author: {
+    '@type': 'Person',
+    name: site.name,
+    url: site.siteUrl,
+  },
+  publisher: {
+    '@type': 'Person',
+    name: site.name,
+  },
+};
+---
+
+<BaseLayout
+  title={`${title} — ${site.name}`}
+  description={summary}
+  wideNote={true}
+  ogType="article"
+  publishedDate={isoDate}
+  jsonLd={techArticleJsonLd}
+>
+  <div class="note-layout">
+    <!-- Left Sticky Table of Contents (Desktop) -->
+    <aside class="note-toc" aria-label="Table of contents">
+      <p class="note-toc__title">Contents</p>
+      {
+        tocHeadings.length > 0 && (
+          <ul class="note-toc__list" data-toc-list>
+            {tocHeadings.map((h) => (
+              <li class:list={[h.depth === 3 && 'note-toc__item--h3']}>
+                <a class="note-toc__link" href={`#${h.slug}`}>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </aside>
+
+    <!-- Center Editorial Reading Column -->
+    <article class="note-article" data-pagefind-body>
+      <header class="note-header">
+        <a class="note-back" href="/notes/">
+          <span aria-hidden="true">&larr;</span>
+          <span>Notes &amp; Teaching</span>
+        </a>
+
+        <h1 class="note-header__title">{title}</h1>
+
+        <div class="note-header__meta">
+          <time datetime={isoDate}>{formatDisplayDate(date)}</time>
+          {updated && (
+            <>
+              <span aria-hidden="true">&middot;</span>
+              <span>Updated {formatDisplayDate(updated)}</span>
+            </>
+          )}
+          <span aria-hidden="true">&middot;</span>
+          <span>{readingTimeLabel}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>{site.name}</span>
+        </div>
+
+        {
+          tags.length > 0 && (
+            <div class="note-header__tags" aria-label="Note topics">
+              {tags.map((tag) => (
+                <span class="tag-chip">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      <!-- Mobile/Tablet Collapsible Table of Contents -->
+      {
+        tocHeadings.length > 0 && (
+          <details class="note-toc-mobile">
+            <summary>Table of Contents ({tocHeadings.length})</summary>
+            <ul class="note-toc__list">
+              {tocHeadings.map((h) => (
+                <li class:list={[h.depth === 3 && 'note-toc__item--h3']}>
+                  <a class="note-toc__link" href={`#${h.slug}`}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
+
+      <div class="prose" data-note-prose>
+        <slot />
+      </div>
+
+      <!-- Copyable BibTeX Citation Block -->
+      <section class="cite-box" aria-label="Cite this note" data-pagefind-ignore>
+        <div class="cite-box__head">
+          <span class="cite-box__label">Cite This Note (BibTeX)</span>
+          <button
+            type="button"
+            class="chip-action"
+            data-copy={bibtex}
+            data-copy-toast="Note BibTeX copied"
+          >
+            <span data-copy-label>Copy BibTeX</span>
+          </button>
+        </div>
+        <pre class="cite-box__code"><code>{bibtex}</code></pre>
+      </section>
+
+      <!-- Previous / Next Technical Note Navigation -->
+      {
+        (prevNote || nextNote) && (
+          <nav class="note-pager" aria-label="Adjacent notes" data-pagefind-ignore>
+            {prevNote ? (
+              <a class="note-pager__link" href={`/notes/${prevNote.slug}/`}>
+                <span class="note-pager__dir">&larr; Previous Note</span>
+                <span class="note-pager__title">{prevNote.title}</span>
+              </a>
+            ) : (
+              <div />
+            )}
+            {nextNote ? (
+              <a class="note-pager__link" href={`/notes/${nextNote.slug}/`}>
+                <span class="note-pager__dir">Next Note &rarr;</span>
+                <span class="note-pager__title">{nextNote.title}</span>
+              </a>
+            ) : (
+              <div />
+            )}
+          </nav>
+        )
+      }
+    </article>
+
+    <!-- Reserved Right Margin Rail for Tufte Sidenotes (>= 1200px) -->
+    <div aria-hidden="true"></div>
+  </div>
+</BaseLayout>

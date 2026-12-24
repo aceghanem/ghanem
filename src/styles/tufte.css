@@ -1,0 +1,494 @@
+/* ==========================================================================
+   Technical Note Editorial Reading Grid:
+   - Sticky Left TOC
+   - Center Prose + KaTeX Math + Shiki Code + Inline SVG/Mermaid Diagrams
+   - Responsive Tufte Margin Sidenotes (>= 1200px right margin, < 1200px inline)
+   ========================================================================== */
+
+.note-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 68ch) 252px;
+  gap: 0 2rem;
+  align-items: start;
+  justify-content: center;
+  counter-reset: sidenote-counter;
+}
+
+/* Left Sticky Table of Contents */
+.note-toc {
+  position: sticky;
+  inset-block-start: 4.75rem;
+  max-block-size: calc(100dvh - 6rem);
+  overflow-y: auto;
+  padding-inline-end: 0.75rem;
+  border-inline-end: 1px solid var(--border);
+}
+
+.note-toc__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.note-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.note-toc__link {
+  display: block;
+  padding: 0.18rem 0 0.18rem 0.55rem;
+  border-inline-start: 2px solid transparent;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.note-toc__link:hover {
+  color: var(--ink);
+}
+
+.note-toc__link.is-active {
+  color: var(--accent);
+  border-inline-start-color: var(--accent);
+  font-weight: 500;
+}
+
+.note-toc__item--h3 .note-toc__link {
+  padding-inline-start: 1.15rem;
+  font-size: 0.76rem;
+}
+
+/* Mobile TOC disclosure */
+.note-toc-mobile {
+  display: none;
+  margin-block-end: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.note-toc-mobile summary {
+  list-style: none;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.note-toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.note-toc-mobile .note-toc__list {
+  padding: 0.3rem 0.85rem 0.75rem;
+  border-block-start: 1px solid var(--border);
+}
+
+/* Center Article Column */
+.note-article {
+  min-inline-size: 0;
+}
+
+.note-header {
+  padding-block-end: 1.35rem;
+  margin-block-end: 1.6rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.note-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block-end: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.note-back:hover {
+  color: var(--accent);
+}
+
+.note-header__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.note-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  color: var(--ink-subtle);
+}
+
+.note-header__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block-start: 0.75rem;
+}
+
+/* Prose Typography */
+.prose {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink-body);
+}
+
+.prose h2 {
+  margin: 2.1rem 0 0.75rem;
+  padding-block-end: 0.35rem;
+  border-block-end: 1px solid var(--border);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.prose h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose p {
+  margin: 0 0 1.05rem;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1rem;
+  padding-inline-start: 1.35rem;
+}
+
+.prose li + li {
+  margin-block-start: 0.35rem;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.65rem 1rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1rem 0.32rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+/* KaTeX display math overflow protection */
+.prose .katex-display {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Shiki Dual-Theme Code Blocks */
+.code-shell {
+  position: relative;
+  margin: 1.3rem 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.code-shell__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.34rem 0.75rem;
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.prose pre.astro-code {
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.58;
+  background-color: var(--surface) !important;
+}
+
+.prose pre.astro-code code {
+  font-family: inherit;
+}
+
+/* Shiki CSS-variable light/dark token mapping */
+.astro-code span {
+  color: var(--shiki-light);
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .astro-code span {
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name='color-scheme'][content='light dark']) .astro-code span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* Inline SVG & Mermaid Vector Figures */
+.diagram-figure {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.diagram-figure__stage {
+  padding: 1.15rem 1rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram-figure__stage svg {
+  max-inline-size: 100%;
+  block-size: auto;
+  color: var(--ink);
+}
+
+.diagram-figure__stage .mermaid-svg {
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram-figure__stage .mermaid-svg svg {
+  inline-size: 100%;
+  max-inline-size: 520px !important;
+  block-size: auto !important;
+}
+
+.diagram-figure pre.mermaid {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: pre-wrap;
+}
+
+.figure-caption {
+  padding: 0.55rem 0.95rem;
+  border-block-start: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Tufte Margin Sidenotes (Zero-JS CSS Counter + Checkbox Pattern)
+   -------------------------------------------------------------------------- */
+.sidenote-wrap {
+  display: inline;
+}
+
+.sidenote-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidenote-num {
+  counter-increment: sidenote-counter;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: super;
+  margin-inline: 0.14rem 0.08rem;
+  padding: 0 0.28rem;
+  min-inline-size: 1.1rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.sidenote-num::after {
+  content: counter(sidenote-counter);
+}
+
+.sidenote-toggle:focus-visible + .sidenote-num {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Desktop wide right-margin placement (>= 1200px) */
+.sidenote-body {
+  float: right;
+  clear: right;
+  inline-size: 248px;
+  margin-inline-end: calc(-248px - 2rem);
+  margin-block: 0.15rem 0.85rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--border-strong);
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.sidenote-body::before {
+  content: '[' counter(sidenote-counter) '] ';
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Tablet & Mobile (< 1200px): collapse grid and turn sidenotes into tap-to-expand inline callouts */
+@media (max-width: 1199px) {
+  .note-layout {
+    grid-template-columns: minmax(0, 72ch);
+  }
+
+  .note-toc {
+    display: none;
+  }
+
+  .note-toc-mobile {
+    display: block;
+  }
+
+  .sidenote-body {
+    display: none;
+    float: none;
+    clear: both;
+    inline-size: auto;
+    margin: 0.65rem 0 0.85rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-inline-start: 2px solid var(--accent);
+    background: var(--surface);
+  }
+
+  .sidenote-toggle:checked ~ .sidenote-body {
+    display: block;
+  }
+}
+
+/* Note Footer: BibTeX Citation Box + Prev/Next Links */
+.cite-box {
+  margin-block-start: 2.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.cite-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.cite-box__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cite-box__code {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.note-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-block-start: 1.5rem;
+}
+
+.note-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.note-pager__link:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-subtle);
+}
+
+.note-pager__dir {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-subtle);
+}
+
+.note-pager__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .note-pager {
+    grid-template-columns: 1fr;
+  }
+}

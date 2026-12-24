@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import NoteLayout from '../../layouts/NoteLayout.astro';
+import { getReadingTime } from '../../utils/readingTime';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+
+  return notes.map((note, index) => {
+    const newer = index > 0 ? notes[index - 1] : null;
+    const older = index < notes.length - 1 ? notes[index + 1] : null;
+
+    return {
+      params: { slug: note.id },
+      props: {
+        note,
+        prevNote: older ? { slug: older.id, title: older.data.title } : null,
+        nextNote: newer ? { slug: newer.id, title: newer.data.title } : null,
+      },
+    };
+  });
+}
+
+const { note, prevNote, nextNote } = Astro.props;
+const { Content, headings } = await render(note);
+const readingTime = getReadingTime(note.body);
+---
+
+<NoteLayout
+  slug={note.id}
+  title={note.data.title}
+  summary={note.data.summary}
+  date={note.data.date}
+  updated={note.data.updated}
+  tags={note.data.tags}
+  readingTimeLabel={readingTime.label}
+  headings={headings}
+  hasMermaid={note.data.mermaid}
+  citeKey={note.data.citeKey}
+  prevNote={prevNote}
+  nextNote={nextNote}
+>
+  <Content />
+</NoteLayout>

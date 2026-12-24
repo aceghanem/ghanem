@@ -1,0 +1,117 @@
+---
+import type { SiteConfig } from '../utils/data';
+
+interface Props {
+  site: SiteConfig;
+  currentPath: string;
+  wideNote?: boolean;
+}
+
+const { site, currentPath, wideNote = false } = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Home', match: (p: string) => p === '/' || p === '/index.html' },
+  { href: '/research/', label: 'Research', match: (p: string) => p.startsWith('/research') },
+  ...(site.promotePublicationsNav
+    ? [
+        {
+          href: '/research/#publications',
+          label: 'Publications',
+          match: (p: string) => p.startsWith('/publications'),
+        },
+      ]
+    : []),
+  {
+    href: '/notes/',
+    label: 'Notes & Teaching',
+    match: (p: string) => p.startsWith('/notes'),
+  },
+  { href: '/contact/', label: 'Contact', match: (p: string) => p.startsWith('/contact') },
+];
+---
+
+<header class="site-header is-wide" data-site-header>
+  <div class:list={['header-inner', wideNote && 'header-inner--note']} data-header-inner>
+    <a class="site-brand" href="/">
+      <span class="site-brand__name">{site.name}</span>
+      <span class="site-brand__meta">{site.departmentShort}</span>
+    </a>
+
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          data-menu-button
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 4h12M2 8h12M2 12h12" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" data-site-menu>
+          {
+            navItems.map((item) => {
+              const isCurrent = item.match(currentPath);
+              return (
+                <li>
+                  <a
+                    class="site-menu__link"
+                    href={item.href}
+                    aria-current={isCurrent ? 'page' : undefined}
+                  >
+                    <span>{item.label}</span>
+                    {isCurrent && <span class="site-menu__dot" aria-hidden="true" />}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button
+          type="button"
+          class="icon-btn"
+          id="open-search-btn"
+          data-open-search
+          aria-label="Search site (Command or Control plus K)"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="search-trigger__label">Search</span>
+          <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn icon-btn--square"
+          id="theme-toggle-btn"
+          data-theme-toggle
+          title="Toggle light/dark reading mode"
+        >
+          <span class="theme-toggle__moon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-toggle__sun">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

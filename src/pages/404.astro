@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../utils/data';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout title={`Page Not Found — ${site.name}`}>
+  <section class="page-header" style="border-block-end: 0; padding-block: 3rem;">
+    <p class="page-eyebrow">HTTP 404</p>
+    <h1 class="page-title">Page not found</h1>
+    <p class="page-lead" style="margin-block-end: 1.5rem;">
+      The page you requested does not exist or has moved. Use the navigation above or open search
+      to find research designs, publications, or circuit design notes.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+      <a class="btn btn--primary" href="/">Return Home</a>
+      <a class="btn" href="/research/">Browse Research</a>
+      <button type="button" class="btn" data-open-search>Search Site (⌘K)</button>
+    </div>
+  </section>
+</BaseLayout>

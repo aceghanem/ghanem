@@ -1,0 +1,128 @@
+---
+import type { PublicationEntry } from '../utils/data';
+import { formatAuthorList, generatePublicationBibtex } from '../utils/bibtex';
+
+interface Props {
+  entries: PublicationEntry[];
+  inPreparationNote?: string;
+  showFilters?: boolean;
+  scopeId?: string;
+}
+
+const {
+  entries,
+  inPreparationNote = '',
+  showFilters = false,
+  scopeId = 'pub-list',
+} = Astro.props;
+
+const distinctTypes = Array.from(new Set(entries.map((e) => e.type)));
+const typeLabels: Record<PublicationEntry['type'], string> = {
+  journal: 'Journal',
+  conference: 'Conference',
+  preprint: 'Preprint',
+  thesis: 'Thesis',
+};
+---
+
+<div data-filter-scope={scopeId}>
+  {
+    showFilters && distinctTypes.length > 1 && (
+      <div class="filter-bar" role="group" aria-label="Filter publications by type">
+        <button type="button" class="filter-pill is-active" data-filter-btn="all" aria-pressed="true">
+          All ({entries.length})
+        </button>
+        {distinctTypes.map((type) => (
+          <button type="button" class="filter-pill" data-filter-btn={type} aria-pressed="false">
+            {typeLabels[type]} ({entries.filter((e) => e.type === type).length})
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    entries.length > 0 && (
+      <ol class="pub-list">
+        {entries.map((pub, index) => {
+          const authors = formatAuthorList(pub.authors);
+          const bibtex = generatePublicationBibtex(pub);
+          const idxLabel = `[${String(entries.length - index).padStart(2, '0')}]`;
+          return (
+            <li class="pub-item" data-filter-item={pub.type}>
+              <span class="pub-item__idx">{idxLabel}</span>
+              <div>
+                <p class="pub-item__citation">
+                  {authors.map((a) => (
+                    <Fragment>
+                      {a.isSelf ? <span class="pub-item__self">{a.name}</span> : a.name}{a.sep}
+                    </Fragment>
+                  ))}, &ldquo;<span class="pub-item__title">{pub.title}</span>,&rdquo;{' '}
+                  <span class="pub-item__venue">{pub.venue}</span>{pub.volume ? `, vol. ${pub.volume}` : ''}{pub.number ? `, no. ${pub.number}` : ''}{pub.pages ? `, pp. ${pub.pages}` : ''}{pub.location ? `, ${pub.location}` : ''}{pub.month ? `, ${pub.month} ${pub.year}` : `, ${pub.year}`}.{pub.advisor ? ` (Advisor: ${pub.advisor}.)` : ''}
+                </p>
+
+                <div class="pub-item__actions">
+                  <span class="tag-chip">{typeLabels[pub.type]}</span>
+                  {pub.pdf && (
+                    <a class="chip-action" href={pub.pdf} target="_blank" rel="noopener noreferrer">
+                      PDF
+                    </a>
+                  )}
+                  {pub.doi && (
+                    <a
+                      class="chip-action"
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      DOI
+                    </a>
+                  )}
+                  {pub.arxiv && (
+                    <a
+                      class="chip-action"
+                      href={`https://arxiv.org/abs/${pub.arxiv}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      arXiv
+                    </a>
+                  )}
+                  {pub.slides && (
+                    <a class="chip-action" href={pub.slides} target="_blank" rel="noopener noreferrer">
+                      Slides
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    class="chip-action"
+                    data-copy={bibtex}
+                    data-copy-toast="BibTeX entry copied"
+                  >
+                    <span data-copy-label>BibTeX</span>
+                  </button>
+                </div>
+
+                {pub.abstract && (
+                  <details class="pub-abstract">
+                    <summary class="pub-abstract__summary">Abstract</summary>
+                    <p class="pub-abstract__body">{pub.abstract}</p>
+                  </details>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    )
+  }
+
+  {
+    inPreparationNote && (
+      <p class="prep-note">
+        <span class="prep-note__tag">In Preparation</span>
+        {inPreparationNote}
+      </p>
+    )
+  }
+</div>

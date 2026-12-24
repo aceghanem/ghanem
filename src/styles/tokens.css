@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Technical Editorial / Precision Datasheet — Design Tokens
+   Warm Paper Light + Calm Charcoal Dark + OSU Copper-Orange + IBM Plex
+   Uses modern CSS light-dark() driven by <meta name="color-scheme">
+   ========================================================================== */
+
+:root {
+  /* Raw Light / Dark palette pairs */
+  --canvas-light: #f7f6f2;
+  --canvas-dark: #121211;
+
+  --surface-light: #fdfdfb;
+  --surface-dark: #1a1a18;
+
+  --surface-subtle-light: #f1efe8;
+  --surface-subtle-dark: #22221f;
+
+  --surface-hover-light: #ebe8df;
+  --surface-hover-dark: #282824;
+
+  --border-light: #e2dfd7;
+  --border-dark: #2d2c28;
+
+  --border-strong-light: #c8c3b8;
+  --border-strong-dark: #45433c;
+
+  --ink-light: #1a1917;
+  --ink-dark: #f2f1ed;
+
+  --ink-body-light: #35332f;
+  --ink-body-dark: #d5d2ca;
+
+  --ink-muted-light: #5e5b54;
+  --ink-muted-dark: #9e9a91;
+
+  --ink-subtle-light: #767268;
+  --ink-subtle-dark: #858178;
+
+  --accent-light: #d73f09;
+  --accent-dark: #ff6b35;
+
+  --accent-hover-light: #b83406;
+  --accent-hover-dark: #ff8252;
+
+  --accent-soft-light: rgba(215, 63, 9, 0.08);
+  --accent-soft-dark: rgba(255, 107, 53, 0.14);
+
+  --accent-border-light: rgba(215, 63, 9, 0.28);
+  --accent-border-dark: rgba(255, 107, 53, 0.36);
+
+  --status-ok-light: #1c6b48;
+  --status-ok-dark: #4cc38a;
+
+  --status-ok-soft-light: rgba(28, 107, 72, 0.09);
+  --status-ok-soft-dark: rgba(76, 195, 138, 0.14);
+
+  --shadow-modal-light: 0 24px 60px -20px rgba(26, 25, 23, 0.25);
+  --shadow-modal-dark: 0 24px 64px -16px rgba(0, 0, 0, 0.72);
+
+  /* Semantic tokens resolved automatically via color-scheme */
+  --canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+  --surface: light-dark(var(--surface-light), var(--surface-dark));
+  --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+  --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+  --border: light-dark(var(--border-light), var(--border-dark));
+  --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+  --ink: light-dark(var(--ink-light), var(--ink-dark));
+  --ink-body: light-dark(var(--ink-body-light), var(--ink-body-dark));
+  --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+  --ink-subtle: light-dark(var(--ink-subtle-light), var(--ink-subtle-dark));
+  --accent: light-dark(var(--accent-light), var(--accent-dark));
+  --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+  --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+  --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+  --status-ok: light-dark(var(--status-ok-light), var(--status-ok-dark));
+  --status-ok-soft: light-dark(var(--status-ok-soft-light), var(--status-ok-soft-dark));
+  --shadow-modal: light-dark(var(--shadow-modal-light), var(--shadow-modal-dark));
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Geometry & Rhythm */
+  --max-width: 1040px;
+  --max-width-note: 1240px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Browser UI theming */
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: light-dark(#b5b0a5, #47453e) var(--canvas);
+
+  /* Reflect <meta name="color-scheme"> override back into CSS cascade */
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--canvas);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+  }
+}
+
+/* Native Cross-Document View Transitions (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-timing-function: var(--ease);
+  }
+}

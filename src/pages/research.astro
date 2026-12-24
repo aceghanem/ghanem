@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ParametricTable from '../components/ParametricTable.astro';
+import PublicationList from '../components/PublicationList.astro';
+import SchematicIcon from '../components/SchematicIcon.astro';
+import {
+  getPublicationsData,
+  getResearchData,
+  getSiteConfig,
+} from '../utils/data';
+
+const site = getSiteConfig();
+const { experience, designs } = getResearchData();
+const { entries: pubEntries, inPreparationNote } = getPublicationsData();
+
+const scholarlySchemas = pubEntries.map((pub) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: pub.title,
+  author: pub.authors.map((name) => ({ '@type': 'Person', name })),
+  datePublished: String(pub.year),
+  isPartOf: {
+    '@type': 'PublicationIssue',
+    name: pub.venue,
+  },
+  ...(pub.abstract ? { description: pub.abstract } : {}),
+  ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}` } : {}),
+}));
+---
+
+<BaseLayout
+  title={`Research & Publications — ${site.name} | ${site.university}`}
+  description={`Analog and mixed-signal IC designs, R&D experience, and IEEE publications by ${site.name} at ${site.university} EECS — ADCs, 22FDX LC-VCOs, dual-PLL jitter attenuators, and 40nm DTCs.`}
+  jsonLd={scholarlySchemas}
+>
+  <div data-pagefind-body>
+    <header class="page-header">
+      <p class="page-eyebrow">Research &amp; Silicon Portfolio</p>
+      <h1 class="page-title">Analog &amp; Mixed-Signal Integrated Circuits</h1>
+      <p class="page-lead">
+        My research at {site.university} with{' '}
+        <a href={site.advisor.url} target="_blank" rel="noopener noreferrer">
+          {site.advisor.name}
+        </a>{' '}
+        focuses on energy-efficient, high-precision, high-speed analog-to-digital converters (ADCs)
+        and mixed-signal circuits in scaled CMOS and FDSOI technologies—building on transistor-level
+        and system-level R&amp;D across X-band LC-VCOs, PCIe 6 nested dual-PLL jitter attenuators,
+        multi-stage DTCs, pipeline ADCs, and wideband optical front-ends.
+      </p>
+    </header>
+
+    <!-- Core Research Pillars -->
+    <section class="band band--first" aria-labelledby="pillars-heading">
+      <div class="band-head">
+        <h2 id="pillars-heading" class="band-title">
+          <span class="band-title__idx">01 /</span>
+          <span>Research Pillars</span>
+        </h2>
+      </div>
+
+      <div class="pillars-grid">
+        {
+          site.researchAreas.map((area) => (
+            <div class="pillar-cell">
+              <SchematicIcon kind={area.icon} />
+              <p class="pillar-cell__meta">
+                {area.index} / {area.tag}
+              </p>
+              <h3 class="pillar-cell__title">{area.title}</h3>
+              <p class="pillar-cell__desc">{area.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Parametric IC Summary Table (Expandable Architecture Drawers) -->
+    <section id="designs" class="band" aria-labelledby="designs-heading">
+      <div class="band-head">
+        <h2 id="designs-heading" class="band-title">
+          <span class="band-title__idx">02 /</span>
+          <span>Parametric IC Summary Table</span>
+        </h2>
+        <span class="mono" style="font-size: 0.72rem; color: var(--ink-subtle)">
+          Select any row to inspect specs &amp; architecture notes
+        </span>
+      </div>
+
+      <ParametricTable
+        designs={designs}
+        showFilters={true}
+        regionLabel="Complete parametric summary table of IC designs"
+        tableId="research-designs"
+      />
+    </section>
+
+    <!-- Industry R&D Experience -->
+    {
+      experience.length > 0 && (
+        <section id="experience" class="band" aria-labelledby="experience-heading">
+          <div class="band-head">
+            <h2 id="experience-heading" class="band-title">
+              <span class="band-title__idx">03 /</span>
+              <span>Industry R&amp;D Experience</span>
+            </h2>
+          </div>
+
+          <div class="entry-list">
+            {experience.map((exp) => (
+              <article class="entry-block">
+                <div class="entry-block__top">
+                  <h3 class="entry-block__title">{exp.role}</h3>
+                  <span class="entry-block__period">{exp.period}</span>
+                </div>
+                <p class="entry-block__sub">
+                  <strong>{exp.organization}</strong> &middot; {exp.location}
+                  {exp.advisor && <> &middot; Advisor: {exp.advisor}</>}
+                </p>
+                <ul class="arch-bullets">
+                  {exp.highlights.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Publications, Preprints & Theses -->
+    <section id="publications" class="band" aria-labelledby="publications-heading">
+      <div class="band-head">
+        <h2 id="publications-heading" class="band-title">
+          <span class="band-title__idx">04 /</span>
+          <span>Publications, Preprints &amp; Theses</span>
+        </h2>
+      </div>
+
+      <PublicationList
+        entries={pubEntries}
+        inPreparationNote={inPreparationNote}
+        showFilters={true}
+        scopeId="research-pubs"
+      />
+    </section>
+
+    <!-- Education, Honors & Technical Stack -->
+    <section id="education" class="band" aria-labelledby="education-heading">
+      <div class="band-head">
+        <h2 id="education-heading" class="band-title">
+          <span class="band-title__idx">05 /</span>
+          <span>Education, Honors &amp; EDA Stack</span>
+        </h2>
+        <a
+          class="band-more"
+          href={site.cvPath}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Full CV (PDF) &nearr;
+        </a>
+      </div>
+
+      <div class="entry-list" style="margin-block-end: 1.25rem">
+        {
+          site.education.map((edu) => (
+            <article class="entry-block">
+              <div class="entry-block__top">
+                <h3 class="entry-block__title">{edu.degree}</h3>
+                <span class="entry-block__period">{edu.period}</span>
+              </div>
+              <p class="entry-block__sub">
+                <strong>{edu.institution}</strong> &middot; {edu.location}
+              </p>
+              <p style="margin: 0; font-size: 0.87rem; color: var(--ink-body)">{edu.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <dl class="kv-table">
+        <dt>EDA &amp; Sign-Off</dt>
+        <dd>{site.skills.eda.join(' · ')}</dd>
+
+        <dt>HDL &amp; Scripting</dt>
+        <dd>{site.skills.hdlAndCode.join(' · ')}</dd>
+
+        {
+          site.honors.length > 0 && (
+            <>
+              <dt>Honors</dt>
+              <dd>
+                {site.honors.map((h) => (
+                  <div>
+                    <strong>{h.title}</strong> ({h.period}) &mdash; {h.detail}
+                  </div>
+                ))}
+              </dd>
+            </>
+          )
+        }
+
+        <dt>Languages</dt>
+        <dd>{site.skills.languages.join(' · ')}</dd>
+      </dl>
+    </section>
+  </div>
+</BaseLayout>

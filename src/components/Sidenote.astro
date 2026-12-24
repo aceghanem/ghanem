@@ -1,0 +1,9 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<span class="sidenote-wrap"><input type="checkbox" id={id} class="sidenote-toggle" /><label for={id} class="sidenote-num" title="Toggle sidenote"><span class="sr-only">Toggle sidenote</span></label><span class="sidenote-body" role="note"><slot /></span></span>

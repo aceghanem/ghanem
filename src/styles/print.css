@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Print Handout Stylesheet (@media print)
+   Prints Technical Notes and Research Summaries like clean IEEE/course handouts
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 0.7in;
+  }
+
+  :root {
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .site-header,
+  .site-footer,
+  .note-toc,
+  .note-toc-mobile,
+  .note-back,
+  .note-pager,
+  .filter-bar,
+  .header-tools,
+  .chip-action,
+  .btn,
+  .copy-toast,
+  dialog.search-dialog {
+    display: none !important;
+  }
+
+  .shell,
+  .shell--note {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .note-layout {
+    display: block !important;
+  }
+
+  .dossier,
+  .param-table,
+  .entry-block,
+  .cite-box,
+  .diagram-figure,
+  .code-shell {
+    background: #ffffff !important;
+    border-color: #cccccc !important;
+    break-inside: avoid;
+  }
+
+  /* Reveal sidenotes cleanly inline in print */
+  .sidenote-body {
+    display: block !important;
+    float: none !important;
+    inline-size: auto !important;
+    margin: 0.45rem 0 0.65rem 1rem !important;
+    padding: 0.35rem 0.65rem !important;
+    border: 0 !important;
+    border-inline-start: 2px solid #555555 !important;
+    background: #f8f8f8 !important;
+    color: #333333 !important;
+    font-size: 9pt !important;
+  }
+
+  .prose pre.astro-code {
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #fafafa !important;
+  }
+
+  .prose .katex-display,
+  .pub-item,
+  .param-row {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline;
+  }
+}
